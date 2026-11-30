@@ -6,11 +6,9 @@
 A responsive bakery website for a small business with 3 branches in Cape Town - Woodstock HQ, Claremont, Sea Point. Built for WEDE5020 assignment.
 
 ### 🔗 Live Links
-- **Live Site (Netlify):** https://thedailycrumb-st10501763-finals.netlify.app
+- **Live Site (Netlify):** https://thedailycrumb-st10501763-final.netlify.app
 - **GitHub Repo:** https://github.com/IsraaWilliams/TheDailyCrumb-ST10501763-ISRAA-WILLIAMS-FINAL
 - **Figma Sitemap:** https://write-depth-95415566.figma.site
-
-> Replace the links above with your real Netlify + GitHub links after deploying
 
 ---
 
@@ -26,10 +24,11 @@ A responsive bakery website for a small business with 3 branches in Cape Town - 
 - No hardcoded active
 
 **3. Product Filtering - `products.html`**
-- Live search: `id="searchInput"` filters by name/description
+- Live search: `id="searchInput"` filters by name/description/price
 - Category filter: `id="categoryFilter"` - bread, pastry, coffee, cake
 - Sort: `id="sortSelect"` - price low-high, high-low, name A-Z
-- 15 products in `js/products.js` - all images `.jpeg`
+- 15 products in `js/main.js` ONLY - `js/products.js` deleted (was causing 404 + empty page)
+- All images `.jpg.jpeg` - e.g. `images/bread.jpg.jpeg`
 - Dynamic injection into `id="productList"`
 
 **4. Enquiry Validation - `enquiry.html`**
@@ -53,12 +52,13 @@ A responsive bakery website for a small business with 3 branches in Cape Town - 
     - Woodstock HQ: -33.9249, 18.4241 - 12 Albert Rd
     - Claremont: -33.981, 18.460 - 45 Main Rd
     - Sea Point: -33.917, 18.389 - 8 Regent Rd
+- FIX: Default OpenStreetMap tiles were grey/blocked - now uses CARTO Voyager tiles
 - Plus 3 Google Maps iframes
 
 **7. Lightbox Gallery**
 - All images `class="lightbox-img"` - click to enlarge
 - `id="lightbox"` with `id="lightbox-img"` and `.close-lightbox`
-- Works on all `.jpeg` images
+- Works on all `.jpg.jpeg` images
 
 **8. Tabs & Accordion**
 - Tabs: `.tab-btn` with `data-tab` shows `.tab-content`
@@ -71,7 +71,6 @@ A responsive bakery website for a small business with 3 branches in Cape Town - 
 ---
 
 ### 📁 Folder Structure - Lowercase Fixed for GitHub Pages
-
 TheDailyCrumb/
 ├── index.html
 ├── about.html
@@ -81,15 +80,14 @@ TheDailyCrumb/
 ├── css/
 │   └── style.css
 ├── js/
-│   ├── main.js (all interactive features)
-│   └── products.js (15 products array)
+│   └── main.js (ALL interactive features - ONLY JS file)
 ├── images/
-│   ├── hero.jpeg
-│   ├── bread.jpeg
-│   ├── croissant.jpeg
-│   ├── coffee.jpeg
-│   ├── cake.jpeg
-│   └── sourdough.jpeg
+│   ├── hero.jpg.jpeg
+│   ├── bread.jpg.jpeg
+│   ├── croissant.jpg.jpeg
+│   ├── coffee.jpg.jpeg
+│   ├── cake.jpg.jpeg
+│   └── sourdough.jpg.jpeg
 ├── docs/
 │   └── screenshots/
 │       ├── desktop-1920.png
@@ -100,8 +98,9 @@ TheDailyCrumb/
 ├── CHANGELOG.md
 └── README.md
 
-
 **Critical Fix:** Old uppercase `CSS/ JS/ IMAGES/` broke GitHub Pages (Linux is case-sensitive). Now all lowercase `css/ js/ images/` - works on Netlify + GitHub Pages.
+
+**Critical Fix 2:** Old `js/products.js` and `js/script.js` deleted - they caused 404. All JS is now in `js/main.js` ONLY. All 5 HTML pages load only `main.js`.
 
 ---
 
@@ -109,23 +108,23 @@ TheDailyCrumb/
 - HTML5 semantic
 - CSS3 with :root variables, grid, flexbox
 - Vanilla JavaScript - no frameworks
-- Leaflet 1.9.4 for interactive map
+- Leaflet 1.9.4 for interactive map + CARTO Voyager tiles
 - Google Fonts: Poppins (headings) + Lora (body)
 - Google Maps iframes
 
 ---
 
-### 🖼️ Images - All .jpeg Single Extension
-Old bug: `bread.jpg.jpeg` double extension caused 404.  
-Fixed to:
-- `images/hero.jpeg`
-- `images/bread.jpeg`
-- `images/croissant.jpeg`
-- `images/coffee.jpeg`
-- `images/cake.jpeg`
-- `images/sourdough.jpeg`
+### 🖼️ Images - All .jpg.jpeg Double Extension (Real Files)
+Old bug: Mixed `.jpeg` and `.jpg.jpeg` caused 404.  
+Fixed to consistent `.jpg.jpeg`:
+- `images/hero.jpg.jpeg`
+- `images/bread.jpg.jpeg`
+- `images/croissant.jpg.jpeg`
+- `images/coffee.jpg.jpeg`
+- `images/cake.jpg.jpeg`
+- `images/sourdough.jpg.jpeg`
 
-All HTML uses `<picture><source srcset="images/X.jpeg" type="image/jpeg"><img src="images/X.jpeg" class="lightbox-img responsive-img" loading="lazy">`
+All HTML uses `<picture><source srcset="images/bread.jpg.jpeg" type="image/jpeg"><img src="images/bread.jpg.jpeg" class="lightbox-img responsive-img" loading="lazy">`
 
 ---
 
@@ -166,9 +165,9 @@ Located in `docs/screenshots/` - taken with Chrome DevTools:
 
 ### 📝 Part 2 Fixes Done
 - [x] Folders lowercase css/js/images
-- [x] hero.jpg missing fixed - now hero.jpeg exists
+- [x] hero.jpg missing fixed - now hero.jpg.jpeg exists
 - [x] Google Fonts added to all pages
-- [x] picture element with .jpeg
+- [x] picture element with .jpg.jpeg
 - [x] Code comments added
 - [x] More commits (from 2 to 32+)
 - [x] Responsive screenshots
@@ -178,9 +177,10 @@ Located in `docs/screenshots/` - taken with Chrome DevTools:
 - [x] Active link JS
 - [x] Menu filtering live
 - [x] Enquiry extended validation with regex + errors next to field + date future check
-- [x] 3 working maps (Leaflet 3 markers + 3 Google iframes)
+- [x] 3 working maps (Leaflet 3 markers with CARTO tiles + 3 Google iframes)
 - [x] robots.txt + sitemap.xml
 - [x] Page speed - compressed images, lazy loading
+- [x] JS consolidated to main.js only - products.js / script.js deleted
 
 ---
 
