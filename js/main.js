@@ -1,10 +1,9 @@
-// The Daily Crumb - Part 3 JS - FIXED TO WORK WITH ALL 5 PAGES
+// The Daily Crumb - Part 3 JS - FIXED
 // Student: Israa Williams - ST10501763 - WEDE5020
-// Handles mobile nav, tabs, accordion, modal, lightbox, maps, enquiry + contact validation
 
 console.log("main.js loaded - ST10501763 - all pages");
 
-// ===================== MOBILE NAV TOGGLE - works on all pages =====================
+// ===================== MOBILE NAV =====================
 var mobileBtn = document.getElementById("mobileToggle") || document.getElementById("navToggle");
 var navBar = document.getElementById("mainNav") || document.getElementById("navMenu");
 
@@ -20,7 +19,6 @@ if(mobileBtn && navBar){
     });
 }
 
-// close nav when link clicked on mobile
 var navLinks = document.querySelectorAll("#mainNav a, #navMenu a");
 navLinks.forEach(function(link){
     link.addEventListener("click", function(){
@@ -31,7 +29,7 @@ navLinks.forEach(function(link){
     });
 });
 
-// ===================== ACTIVE LINK HIGHLIGHT =====================
+// ===================== ACTIVE LINK =====================
 var current = window.location.pathname.split("/").pop();
 if(current === "" || current === undefined){
     current = "index.html";
@@ -44,31 +42,29 @@ for(var i=0; i<allNavLinks.length; i++){
     }
 }
 
-// ===================== TABS - works for index, about, products =====================
+// ===================== TABS =====================
 var tabButtons = document.querySelectorAll(".tab-btn");
 for(let j=0; j<tabButtons.length; j++){
     tabButtons[j].addEventListener("click", function(){
-        // remove active from all buttons
         for(let k=0;k<tabButtons.length;k++){
             tabButtons[k].classList.remove("active");
         }
         var allContents = document.querySelectorAll(".tab-content");
         for(let l=0;l<allContents.length;l++){
             allContents[l].classList.remove("active");
-            allContents[l].style.display = "none"; // for about.html inline style version
+            allContents[l].style.display = "none";
         }
-        // add active to clicked
         this.classList.add("active");
         var tabId = this.getAttribute("data-tab");
         var content = document.getElementById(tabId);
         if(content){
             content.classList.add("active");
-            content.style.display = "block"; // fix for about.html
+            content.style.display = "block";
         }
     });
 }
 
-// ===================== ACCORDION FAQ - all pages =====================
+// ===================== ACCORDION FAQ =====================
 var accHeaders = document.querySelectorAll(".acc-header");
 accHeaders.forEach(function(header){
     header.addEventListener("click", function(){
@@ -76,14 +72,15 @@ accHeaders.forEach(function(header){
         if(!body) return;
         if(body.style.display === "block"){
             body.style.display = "none";
-            this.innerHTML = this.innerHTML.replace("−", "+").replace("-", "+");
         } else {
+            // close others first
+            document.querySelectorAll(".acc-body").forEach(function(b){ b.style.display = "none"; });
             body.style.display = "block";
         }
     });
 });
 
-// ===================== MODAL - index.html special offer =====================
+// ===================== MODAL =====================
 var modal = document.getElementById("myModal");
 var openBtn = document.getElementById("openModal");
 if(modal && openBtn){
@@ -103,7 +100,7 @@ if(modal && openBtn){
     });
 }
 
-// ===================== LIGHTBOX GALLERY - all pages .jpeg =====================
+// ===================== LIGHTBOX =====================
 var lightbox = document.getElementById("lightbox");
 var lightboxImg = document.getElementById("lightbox-img");
 var galleryImages = document.querySelectorAll(".lightbox-img");
@@ -129,13 +126,17 @@ if(lightbox && lightboxImg){
     });
 }
 
-// ===================== LEAFLET MAP - 3 locations - index + contact =====================
+// ===================== LEAFLET MAP - FIXED 403 =====================
 var mapDiv = document.getElementById("map");
 if(mapDiv){
     if(typeof L !== 'undefined'){
         var myMap = L.map('map').setView([-33.9249, 18.4241], 12);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '© OpenStreetMap - The Daily Crumb'
+
+        // FIXED: Changed from OpenStreetMap (403 blocked) to CARTO
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
         }).addTo(myMap);
 
         var woodstock = L.marker([-33.9249, 18.4241]).addTo(myMap);
@@ -147,22 +148,23 @@ if(mapDiv){
         var seaPoint = L.marker([-33.917, 18.389]).addTo(myMap);
         seaPoint.bindPopup("<b>Sea Point Branch</b><br>8 Regent Road<br>021 555 0001<br>Mon-Sun 6AM-5PM");
 
-        // fit all markers
         var group = new L.featureGroup([woodstock, claremont, seaPoint]);
         myMap.fitBounds(group.getBounds().pad(0.2));
+
+        // Fix for map showing grey when page loads hidden
+        setTimeout(function(){ myMap.invalidateSize(); }, 500);
     } else {
         console.log("Leaflet not loaded - check CDN");
     }
 }
 
-// ===================== ENQUIRY FORM - FIXED IDS - enquiry.html =====================
+// ===================== ENQUIRY FORM =====================
 var enquiryForm = document.getElementById("enquiryForm");
 if(enquiryForm){
     enquiryForm.addEventListener("submit", function(event){
         event.preventDefault();
         var isValid = true;
 
-        // get new IDs - works with your longer enquiry.html
         var nameField = document.getElementById("nameInput") || document.getElementById("eName");
         var emailField = document.getElementById("emailInput") || document.getElementById("eEmail");
         var phoneField = document.getElementById("phoneInput") || document.getElementById("ePhone");
@@ -173,7 +175,6 @@ if(enquiryForm){
         var branchField = document.getElementById("branchSelect");
         var termsField = document.getElementById("termsCheck");
 
-        // clear old errors
         document.querySelectorAll(".error, small").forEach(function(el){
             if(el.id.includes("Error")) el.textContent = ""; 
         });
@@ -184,7 +185,6 @@ if(enquiryForm){
         if(emailErr) emailErr.style.display = "none";
         if(msgErr) msgErr.style.display = "none";
 
-        // name - at least 2 letters, no numbers - regex lecturer requirement
         if(!nameField || nameField.value.trim().length < 2){
             if(nameErr){ nameErr.textContent = "Name must be 2+ letters only, no numbers"; nameErr.style.display = "block"; }
             isValid = false;
@@ -196,7 +196,6 @@ if(enquiryForm){
             }
         }
 
-        // email - regex
         var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         if(!emailField || !emailPattern.test(emailField.value.trim())){
             if(emailErr){ emailErr.textContent = "Please enter valid email like name@gmail.com"; emailErr.style.display = "block"; }
@@ -205,7 +204,6 @@ if(enquiryForm){
             isValid = false;
         }
 
-        // phone - optional but if filled must be 10 digits
         if(phoneField && phoneField.value.trim() !== ""){
             var phonePat = /^[0-9]{10}$/;
             var cleanPhone = phoneField.value.replace(/\s/g, "");
@@ -216,14 +214,12 @@ if(enquiryForm){
             }
         }
 
-        // category selected
         if(categoryField && (categoryField.value === "" || categoryField.value === "-- Select Product --")){
             var eTypeErr = document.getElementById("eTypeError") || document.getElementById("cTypeError");
             if(eTypeErr) eTypeErr.textContent = "Please select what you want to order";
             isValid = false;
         }
 
-        // quantity
         if(qtyField){
             if(qtyField.value.trim() === "" || qtyField.value.trim().length < 2){
                 var eQtyErr = document.getElementById("eQtyError");
@@ -232,7 +228,6 @@ if(enquiryForm){
             }
         }
 
-        // date not in past
         if(dateField){
             if(dateField.value === ""){
                 var eDateErr = document.getElementById("eDateError");
@@ -251,13 +246,11 @@ if(enquiryForm){
             }
         }
 
-        // message - at least 20 chars for enquiry.html
         if(msgField && msgField.value.trim().length < 20){
             if(msgErr){ msgErr.textContent = "Please give more detail - at least 20 characters"; msgErr.style.display = "block"; }
             isValid = false;
         }
 
-        // terms checkbox
         if(termsField && !termsField.checked){
             alert("Please agree to 48hr notice and 50% deposit required");
             isValid = false;
@@ -268,7 +261,6 @@ if(enquiryForm){
             return;
         }
 
-        // if valid - show cost and availability
         var costText = "";
         var availText = "";
         var catVal = categoryField ? categoryField.value : "custom-cake";
@@ -296,7 +288,6 @@ if(enquiryForm){
         var branchName = branchField ? branchField.options[branchField.selectedIndex].text : "Woodstock HQ";
         var qtyName = qtyField ? (qtyField.options ? qtyField.options[qtyField.selectedIndex].text : qtyField.value) : "1";
 
-        // response div - new + old support
         var responseDiv = document.getElementById("enquiryResponse") || document.getElementById("formSuccess");
         if(!responseDiv){
             responseDiv = document.createElement("div");
@@ -317,7 +308,6 @@ if(enquiryForm){
 
         responseDiv.scrollIntoView({behavior: "smooth"});
 
-        // save to localStorage - extra feature
         localStorage.setItem("lastEnquiry", JSON.stringify({
             name: nameField.value,
             email: emailField.value,
@@ -326,11 +316,10 @@ if(enquiryForm){
         }));
 
         console.log("Enquiry submitted OK:", nameField.value, catVal);
-        // enquiryForm.reset(); // keep data for marking
     });
 }
 
-// ===================== CONTACT FORM - FIXED =====================
+// ===================== CONTACT FORM =====================
 var contactForm = document.getElementById("contactForm");
 if(contactForm){
     contactForm.addEventListener("submit", function(e){
@@ -379,7 +368,6 @@ if(contactForm){
             return;
         }
 
-        // mailto - works for assignment demo
         var subj = encodeURIComponent("[" + cType.value + "] Message from " + cName.value + " - The Daily Crumb");
         var bod = encodeURIComponent("Name: " + cName.value + "\nEmail: " + cEmail.value + "\nPhone: " + (cPhone ? cPhone.value : "not given") + "\nType: " + cType.value + "\n\nMessage:\n" + cMsg.value + "\n\n---\nSent from contact.html ST10501763");
         window.location.href = "mailto:hello@thedailycrumb.co.za?subject=" + subj + "&body=" + bod;
@@ -396,4 +384,4 @@ if(contactForm){
     });
 }
 
-console.log("main.js fully loaded - all features ready - .jpeg images");
+console.log("main.js fully loaded - all features ready");
