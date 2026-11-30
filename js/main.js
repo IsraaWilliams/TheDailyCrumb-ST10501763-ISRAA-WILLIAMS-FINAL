@@ -1,5 +1,6 @@
-// The Daily Crumb - Part 3 JS - FIXED
+// The Daily Crumb - Part 3 JS - FINAL FIXED
 // Student: Israa Williams - ST10501763 - WEDE5020
+// ONLY JS FILE - all pages use this file only
 
 console.log("main.js loaded - ST10501763 - all pages");
 
@@ -73,7 +74,6 @@ accHeaders.forEach(function(header){
         if(body.style.display === "block"){
             body.style.display = "none";
         } else {
-            // close others first
             document.querySelectorAll(".acc-body").forEach(function(b){ b.style.display = "none"; });
             body.style.display = "block";
         }
@@ -126,36 +126,90 @@ if(lightbox && lightboxImg){
     });
 }
 
-// ===================== LEAFLET MAP - FIXED 403 =====================
+// ===================== LEAFLET MAP - FIXED - OpenStreetMap - NO API KEY =====================
 var mapDiv = document.getElementById("map");
-if(mapDiv){
-    if(typeof L !== 'undefined'){
-        var myMap = L.map('map').setView([-33.9249, 18.4241], 12);
+if(mapDiv && typeof L !== "undefined"){
+    var map = L.map('map').setView([-33.9249, 18.4241], 12);
 
-        // FIXED: Changed from OpenStreetMap (403 blocked) to CARTO
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 20
-        }).addTo(myMap);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
 
-        var woodstock = L.marker([-33.9249, 18.4241]).addTo(myMap);
-        woodstock.bindPopup("<b>Woodstock HQ - Main Bakery</b><br>12 Albert Road<br>021 123 4567<br>Open 6AM-4PM<br><b>Bakes at 4AM</b>").openPopup();
+    var woodstock = L.marker([-33.9249, 18.4241]).addTo(map)
+        .bindPopup("<b>Woodstock HQ - Main Bakery</b><br>12 Albert Road<br>021 123 4567<br>Open 6AM-4PM<br><b>Bakes at 4AM</b>").openPopup();
 
-        var claremont = L.marker([-33.981, 18.460]).addTo(myMap);
-        claremont.bindPopup("<b>Claremont Branch</b><br>45 Main Road<br>021 765 4321<br>Mon-Sat 6AM-3PM");
+    var claremont = L.marker([-33.981, 18.460]).addTo(map)
+        .bindPopup("<b>Claremont Branch</b><br>45 Main Road<br>021 765 4321<br>Mon-Sat 6AM-3PM");
 
-        var seaPoint = L.marker([-33.917, 18.389]).addTo(myMap);
-        seaPoint.bindPopup("<b>Sea Point Branch</b><br>8 Regent Road<br>021 555 0001<br>Mon-Sun 6AM-5PM");
+    var seaPoint = L.marker([-33.917, 18.389]).addTo(map)
+        .bindPopup("<b>Sea Point Branch</b><br>8 Regent Road<br>021 555 0001<br>Mon-Sun 6AM-5PM");
 
-        var group = new L.featureGroup([woodstock, claremont, seaPoint]);
-        myMap.fitBounds(group.getBounds().pad(0.2));
+    var group = new L.featureGroup([woodstock, claremont, seaPoint]);
+    map.fitBounds(group.getBounds().pad(0.2));
 
-        // Fix for map showing grey when page loads hidden
-        setTimeout(function(){ myMap.invalidateSize(); }, 500);
-    } else {
-        console.log("Leaflet not loaded - check CDN");
+    setTimeout(function(){ map.invalidateSize(); }, 500);
+} else if(mapDiv){
+    console.log("Leaflet not loaded - check CDN");
+}
+
+// ===================== PRODUCTS - 15 REAL PRODUCTS - products.html =====================
+var productList = document.getElementById("productList");
+if(productList){
+    var products = [
+        {id:1, name:"White Sourdough Loaf", category:"bread", price:55, desc:"Fermented 48hrs, crispy crust, soft inside. Most popular.", img:"images/bread.jpg.jpeg"},
+        {id:2, name:"Wholewheat Sourdough", category:"bread", price:60, desc:"Healthy wholewheat, high fibre, nutty taste.", img:"images/sourdough.jpg.jpeg"},
+        {id:3, name:"Rye Sourdough", category:"bread", price:65, desc:"Dark rye flour, strong taste, dense crumb.", img:"images/bread.jpg.jpeg"},
+        {id:4, name:"Seeded Sourdough", category:"bread", price:68, desc:"Sunflower, pumpkin seeds, healthy crunch.", img:"images/hero.jpg.jpeg"},
+        {id:5, name:"Butter Croissant", category:"pastry", price:28, desc:"French butter, 27 flaky layers, baked 5AM.", img:"images/croissant.jpg.jpeg"},
+        {id:6, name:"Pain au Chocolat", category:"pastry", price:32, desc:"Dark chocolate inside croissant dough.", img:"images/croissant.jpg.jpeg"},
+        {id:7, name:"Cinnamon Bun", category:"pastry", price:35, desc:"Cinnamon swirl with sugar glaze.", img:"images/croissant.jpg.jpeg"},
+        {id:8, name:"Almond Croissant", category:"pastry", price:38, desc:"Almond filling, flaked almonds on top.", img:"images/croissant.jpg.jpeg"},
+        {id:9, name:"Flat White Coffee", category:"coffee", price:32, desc:"Single origin Ethiopian beans, creamy milk.", img:"images/coffee.jpg.jpeg"},
+        {id:10, name:"Cappuccino", category:"coffee", price:32, desc:"Foamy milk, espresso shot, latte art.", img:"images/coffee.jpg.jpeg"},
+        {id:11, name:"Americano", category:"coffee", price:28, desc:"Black coffee, hot water, strong.", img:"images/coffee.jpg.jpeg"},
+        {id:12, name:"Latte", category:"coffee", price:34, desc:"More milk, less foam, smooth taste.", img:"images/coffee.jpg.jpeg"},
+        {id:13, name:"Custom Birthday Cake Small", category:"cake", price:350, desc:"From R350 small serves 6, 48hr notice, Halaal option.", img:"images/cake.jpg.jpeg"},
+        {id:14, name:"Custom Birthday Cake Medium", category:"cake", price:550, desc:"Medium serves 12 people, custom design.", img:"images/cake.jpg.jpeg"},
+        {id:15, name:"Custom Wedding Cake Large", category:"cake", price:850, desc:"Large wedding cake from R850, quote on enquiry.", img:"images/cake.jpg.jpeg"}
+    ];
+
+    var searchInput = document.getElementById("searchInput");
+    var categoryFilter = document.getElementById("categoryFilter");
+    var sortSelect = document.getElementById("sortSelect");
+    var noResults = document.getElementById("noResults");
+
+    function renderProducts(list){
+        productList.innerHTML = "";
+        if(list.length === 0){
+            if(noResults) noResults.style.display = "block";
+            return;
+        }
+        if(noResults) noResults.style.display = "none";
+        list.forEach(function(p){
+            productList.innerHTML += '<div class="card"><div class="card-body"><img src="' + p.img + '" alt="' + p.name + '" style="width:100%; height:160px; object-fit:cover; border-radius:8px;" class="lightbox-img" loading="lazy"><h3>' + p.name + ' - R' + p.price + '</h3><p>' + p.desc + '</p><p><strong>Category:</strong> ' + p.category + '</p><a href="enquiry.html" class="btn">Order Now</a></div></div>';
+        });
     }
+
+    function filterProducts(){
+        var search = searchInput ? searchInput.value.toLowerCase() : "";
+        var cat = categoryFilter ? categoryFilter.value : "all";
+        var sort = sortSelect ? sortSelect.value : "default";
+        var filtered = products.filter(function(p){
+            var matchSearch = p.name.toLowerCase().includes(search) || p.desc.toLowerCase().includes(search) || ("r" + p.price).includes(search) || ("" + p.price).includes(search);
+            var matchCat = cat === "all" || p.category === cat;
+            return matchSearch && matchCat;
+        });
+        if(sort === "price-low") filtered.sort(function(a,b){ return a.price - b.price; });
+        if(sort === "price-high") filtered.sort(function(a,b){ return b.price - a.price; });
+        if(sort === "name") filtered.sort(function(a,b){ return a.name.localeCompare(b.name); });
+        renderProducts(filtered);
+    }
+
+    if(searchInput) searchInput.addEventListener("input", filterProducts);
+    if(categoryFilter) categoryFilter.addEventListener("change", filterProducts);
+    if(sortSelect) sortSelect.addEventListener("change", filterProducts);
+    renderProducts(products);
 }
 
 // ===================== ENQUIRY FORM =====================
@@ -175,9 +229,6 @@ if(enquiryForm){
         var branchField = document.getElementById("branchSelect");
         var termsField = document.getElementById("termsCheck");
 
-        document.querySelectorAll(".error, small").forEach(function(el){
-            if(el.id.includes("Error")) el.textContent = ""; 
-        });
         var nameErr = document.getElementById("nameError");
         var emailErr = document.getElementById("emailError");
         var msgErr = document.getElementById("msgError");
@@ -199,8 +250,6 @@ if(enquiryForm){
         var emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
         if(!emailField || !emailPattern.test(emailField.value.trim())){
             if(emailErr){ emailErr.textContent = "Please enter valid email like name@gmail.com"; emailErr.style.display = "block"; }
-            var eEmailErr = document.getElementById("eEmailError");
-            if(eEmailErr) eEmailErr.textContent = "Please enter valid email like name@gmail.com";
             isValid = false;
         }
 
@@ -208,30 +257,19 @@ if(enquiryForm){
             var phonePat = /^[0-9]{10}$/;
             var cleanPhone = phoneField.value.replace(/\s/g, "");
             if(!phonePat.test(cleanPhone)){
-                var ePhoneErr = document.getElementById("ePhoneError") || document.getElementById("cPhoneError");
-                if(ePhoneErr) ePhoneErr.textContent = "Phone must be 10 digits, eg 0821234567";
+                alert("Phone must be 10 digits, eg 0821234567");
                 isValid = false;
             }
         }
 
-        if(categoryField && (categoryField.value === "" || categoryField.value === "-- Select Product --")){
-            var eTypeErr = document.getElementById("eTypeError") || document.getElementById("cTypeError");
-            if(eTypeErr) eTypeErr.textContent = "Please select what you want to order";
+        if(categoryField && categoryField.value === ""){
+            alert("Please select what you want to order");
             isValid = false;
-        }
-
-        if(qtyField){
-            if(qtyField.value.trim() === "" || qtyField.value.trim().length < 2){
-                var eQtyErr = document.getElementById("eQtyError");
-                if(eQtyErr) eQtyErr.textContent = "Please select quantity/size";
-                isValid = false;
-            }
         }
 
         if(dateField){
             if(dateField.value === ""){
-                var eDateErr = document.getElementById("eDateError");
-                if(eDateErr) eDateErr.textContent = "Please select a future date";
+                alert("Please select a future date");
                 isValid = false;
             } else {
                 var selected = new Date(dateField.value);
@@ -239,8 +277,7 @@ if(enquiryForm){
                 today.setHours(0,0,0,0);
                 selected.setHours(0,0,0,0);
                 if(selected < today){
-                    var eDateErr2 = document.getElementById("eDateError");
-                    if(eDateErr2) eDateErr2.textContent = "Date cannot be in the past";
+                    alert("Date cannot be in the past");
                     isValid = false;
                 }
             }
@@ -265,13 +302,13 @@ if(enquiryForm){
         var availText = "";
         var catVal = categoryField ? categoryField.value : "custom-cake";
 
-        if(catVal.includes("cake") || catVal === "cake"){
+        if(catVal.includes("cake")){
             costText = "Small R350 (6 ppl), Medium R550 (12 ppl), Large R850 (20 ppl)";
             availText = "Need 48 hours notice, Halaal option available";
-        } else if(catVal.includes("bread") || catVal === "sourdough" || catVal === "bulk-bread"){
+        } else if(catVal.includes("bread")){
             costText = "R55 per loaf, Bulk 20+ loaves R50 each (R5 off)";
             availText = "Available daily, baked at 4AM, needs 48hr fermentation";
-        } else if(catVal.includes("pastry") || catVal === "catering-box"){
+        } else if(catVal.includes("pastry") || catVal.includes("catering")){
             costText = "R28 to R38 each, Box of 12 R300 - perfect for office";
             availText = "Same day if ordered before 10AM, otherwise next day";
         } else if(catVal.includes("coffee")){
@@ -302,19 +339,11 @@ if(enquiryForm){
             "<p><strong>Date needed:</strong> " + (dateField ? dateField.value : "ASAP") + "</p>" +
             "<p><strong>Cost:</strong> " + costText + "</p>" +
             "<p><strong>Availability:</strong> " + availText + "</p>" +
-            "<p><strong>Details:</strong> " + (msgField ? msgField.value.substring(0,100) : "") + "...</p>" +
             "<p>We will email you at " + emailField.value + " within 2 hours. Deposit 50% to confirm.</p>" +
             "<p style='font-size:12px; color:#555;'>Demo for assignment - no real email sent. Validation works! ST10501763</p>";
 
         responseDiv.scrollIntoView({behavior: "smooth"});
-
-        localStorage.setItem("lastEnquiry", JSON.stringify({
-            name: nameField.value,
-            email: emailField.value,
-            product: catVal,
-            date: dateField ? dateField.value : ""
-        }));
-
+        localStorage.setItem("lastEnquiry", JSON.stringify({name: nameField.value, email: emailField.value, product: catVal, date: dateField ? dateField.value : ""}));
         console.log("Enquiry submitted OK:", nameField.value, catVal);
     });
 }
