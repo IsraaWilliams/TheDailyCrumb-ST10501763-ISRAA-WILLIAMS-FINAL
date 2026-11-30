@@ -54,7 +54,7 @@
             <h2>Search & Filter Menu</h2>
             <p>Live search - type sourdough, croissant, coffee etc. Lecturer requirement for dynamic filtering.</p>
 
-            <!-- filter bar - same ids as before so products.js still works -->
+            <!-- filter bar - ids match main.js -->
             <div class="filter-bar">
                 <input type="text" id="searchInput" placeholder="Search products... eg sourdough, croissant, R55">
                 <select id="categoryFilter">
@@ -72,7 +72,7 @@
                 </select>
             </div>
 
-            <!-- product list will be loaded here by JS -->
+            <!-- product list will be loaded here by main.js -->
             <div id="productList" class="services-grid">
                 <!-- JS will inject cards here - uses images .jpeg -->
             </div>
@@ -152,9 +152,7 @@
         <p>Follow us: Instagram @thedailycrumb_ct | Facebook The Daily Crumb Bakery</p>
     </footer>
 
-
-    <!-- js files - ORDER MATTERS: products.js first then main.js - same as before -->
-    <script src="js/products.js"></script>
+    <!-- js files - ALL CHANGED TO main.js ONLY - products.js DELETED -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="js/main.js"></script>
 </body>
