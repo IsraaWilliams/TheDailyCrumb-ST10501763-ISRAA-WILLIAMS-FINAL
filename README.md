@@ -1,7 +1,3 @@
-Here is your corrected README, no bold anywhere, with the map fix corrected and references added. Your old one still said CARTO Voyager in 3 places, that contradicts your POE and CHANGELOG now.
-
-Copy this whole thing and replace your old README.md:
-
 The Daily Crumb Bakery - Cape Town
 Student: Israa Williams - ST10501763
 Module: WEDE5020 Part 1, 2, 3
