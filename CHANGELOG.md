@@ -1,9 +1,157 @@
-Here is your corrected CHANGELOG, no bold anywhere, with the map fix corrected. Your old one still said CARTO, that will confuse your lecturer because CARTO now needs an API key.
-
-Copy this whole thing and replace your old CHANGELOG.md:
-
 CHANGELOG - The Daily Crumb Bakery
-Student: Israa Williams - ST10501763
+Student: Israa Williams - ST10501763# CHANGELOG - The Daily Crumb Bakery
+# Student: Israa Williams - ST10501763
+# Module: WEDE5020 Part 1, 2, 3
+
+# ----------------------------------------------------
+# Part 1 - Initial Build - 10 Aug 2026
+# ----------------------------------------------------
+- Created 5 core HTML pages: index.html, about.html, products.html, enquiry.html, contact.html
+- Created folder structure: css/, js/, images/ (lowercase)
+- Added header nav with logo The Daily Crumb
+- Added images: bread.jpg.jpeg, sourdough.jpg.jpeg, cake.jpg.jpeg, coffee.jpg.jpeg, croissant.jpg.jpeg, hero.jpg.jpeg, hero-400.jpg.jpeg, hero-800.jpg.jpeg
+- Live Site: https://thedailycrumb-st10501763-final.netlify.app
+
+# ----------------------------------------------------
+# Part 2 Feedback Fixes - 18 Sept 2026
+# ----------------------------------------------------
+- FIX: Renamed uppercase folders CSS/ JS/ IMAGES/ to lowercase css/ js/ images/ - Linux servers are case-sensitive
+- FIX: Renamed all file paths in HTML from CSS/style.css to css/style.css etc
+- FIX: Fonts not loaded - added Google Fonts to ALL pages: Poppins for headings, Lora for body
+  https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lora:wght@400;700&display=swap
+- FIX: All images use consistent .jpg.jpeg extension in HTML + JS - no more 404
+- FIX: Added code comments in css/style.css and js/main.js - student name, student number, date, what function does
+- FIX: Added more commits with clear messages
+  Example: "fix: rename IMAGES to images lowercase", "fix: add google fonts to all pages"
+
+# ----------------------------------------------------
+# Part 3 - Final Build - 27 Oct 2026
+# ----------------------------------------------------
+
+# 1. MOBILE NAV TOGGLE
+- Added button id="mobileToggle" in ALL 5 pages header
+- JS in js/main.js: toggles mainNav.classList "show", changes icon to X when open
+- CSS in css/style.css: nav hidden on mobile, nav.show displays flex
+- Also closes when link clicked
+
+# 2. ACTIVE LINK HIGHLIGHT
+- JS: window.location.pathname.split("/").pop() gets current file name
+- Adds active class if href === current
+- CSS: nav a.active has bottom border
+
+# 3. MENU FILTERING (products.html)
+- Filter bar: input id="searchInput", select id="categoryFilter", select id="sortSelect"
+- ALL product logic in js/main.js ONLY - no separate products.js
+- main.js has array of 15 products - images .jpg.jpeg, reused by category:
+  bread = bread.jpg.jpeg / sourdough.jpg.jpeg, pastry = croissant.jpg.jpeg,
+  coffee = coffee.jpg.jpeg, cake = cake.jpg.jpeg
+- Live filtering: search by name/desc/price, category filter, sort price-low / price-high / name A-Z
+- Shows p id="noResults" if no match
+- Injected into div id="productList" - JS creates cards dynamically, no page reload
+
+# 4. ENQUIRY VALIDATION - Inline errors, no alert()
+- Enquiry form: nameInput, emailInput, phoneInput, categorySelect, quantityInput, dateInput, branchSelect, msgInput, halaalCheck, termsCheck
+- Validation in js/main.js:
+  Name: /^[A-Za-z ]{2,50}$/
+  Email: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/
+  Phone: /^[0-9]{10}$/ if filled
+  Category: must select not empty
+  Date: cannot be empty, cannot be in past
+  Message: min 20 chars
+  Terms checkbox must be checked
+- Errors show in span.error / small#error next to field - no alert() used
+- On success: shows cost and availability, e.g. cake = "Small R350, Medium R550, Large R850 - Need 48hrs notice"
+- Scrolls to response, saves to localStorage lastEnquiry
+- Prevents default submit with event.preventDefault()
+
+# 5. CONTACT FORM VALIDATION
+- Form id="contactForm" with cName, cEmail, cPhone, cType, cMsg
+- Same regex as enquiry, inline errors
+- On valid: opens mailto:hello@thedailycrumb.co.za?subject=[Type] Message...
+
+# 6. MAPS - 3 working maps
+- Leaflet interactive map: div id="map"
+- Uses OpenStreetMap tiles:
+  https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png
+  Attribution: OpenStreetMap contributors
+- 3 markers:
+  Woodstock HQ -33.9249,18.4241 - "12 Albert Rd 021 123 4567"
+  Claremont -33.981,18.460 - "45 Main Rd 021 765 4321"
+  Sea Point -33.917,18.389 - "8 Regent Rd 021 555 0001"
+- fitBounds to show all 3 markers
+- Plus 3 Google Maps iframes - one per branch
+- Maps work on index.html and contact.html
+
+# 7. LIGHTBOX GALLERY
+- All images class="lightbox-img", cursor pointer
+- div id="lightbox" with img id="lightbox-img" and span.close-lightbox
+- FIX (Dec 2026 resubmission): Changed to event delegation - document.addEventListener("click") checks e.target.closest(".lightbox-img")
+  This fixes lightbox on product cards, which are rendered AFTER page load
+- Close on X, close on clicking outside, close on Esc key
+- Works on all pages
+
+# 8. TABS & ACCORDION
+- Tabs: button.tab-btn data-tab="story/team/values/timeline" - JS removes active from all, adds to clicked
+- Accordion: div.accordion with .acc-header and .acc-body - click toggles display
+- Used in index FAQ, about FAQ, enquiry FAQ, contact FAQ
+
+# 9. MODAL - Special offer popup
+- div id="myModal" with button id="openModal" Today's Special
+- Close on X, close on outside click, close on Esc key
+
+# 10. IMAGES - .jpg.jpeg, reused by category
+- All files in images/ use .jpg.jpeg extension consistently
+- Folder images/ contains 8 files: bread.jpg.jpeg, sourdough.jpg.jpeg, cake.jpg.jpeg, coffee.jpg.jpeg, croissant.jpg.jpeg, hero.jpg.jpeg, hero-400.jpg.jpeg, hero-800.jpg.jpeg
+- hero-400 / hero-800 are responsive hero images only, used in index.html picture element
+- Product photos are reused by category because only 8 photos are used
+
+# 11. SEO & PERFORMANCE
+- Added meta description, keywords, author, canonical to ALL pages
+- Canonical URLs use live Netlify URL: https://thedailycrumb-st10501763-final.netlify.app/
+- Added robots.txt and sitemap.xml for SEO - files exist in repo root
+- Added lazy loading loading="lazy" to all images
+- Added width height attributes to hero images to prevent layout shift
+- Added internal links in footer
+
+# 12. CSS FIXES
+- :root variables --primary #8B4513 etc
+- Styles for .filter-bar, .gallery-grid, .lightbox, .modal, .tabs, .accordion, #map, .error, #formSuccess
+- @media max-width 768px and 480px - responsive for mobile
+- nav.show rule so JS toggle works
+- focus-visible for accessibility
+
+# 13. JS CONSOLIDATION
+- ALL JS in ONE file: js/main.js ONLY
+- All 5 HTML pages load Leaflet CDN + js/main.js
+- No other JS files referenced
+
+# 14. COMMITS & TESTING
+- Tested all 5 pages on localhost and Netlify https://thedailycrumb-st10501763-final.netlify.app
+- Tested mobile nav, tabs, accordion, lightbox, modal, maps 3 markers, enquiry validation, contact mailto, product filter search
+- All images load .jpg.jpeg, no 404
+- Folder structure lowercase: css/, js/, images/
+- Hosting: Netlify only
+
+# ----------------------------------------------------
+# Resubmission Fixes - Dec 2026 - Lecturer Feedback
+# ----------------------------------------------------
+- FIX: Lightbox now uses event delegation so it works on dynamically rendered product cards
+- FIX: Removed all alert() from enquiry form - all 7 fields now use inline error messages
+- FIX: Removed all "Demo for assignment" / "lecturer requirement" / "Part 3 requirement" developer notes from customer-facing pages
+- FIX: Enquiry and contact pages now collapse to 1 column under 700px - phone layout fixed
+- FIX: Seeded Sourdough photo changed from hero.jpg.jpeg to sourdough.jpg.jpeg - photo now matches category
+- FIX: Added Esc-to-close for lightbox and modal (was claimed in docs but did not exist)
+- FIX: Fixed canonical URLs on all pages to live Netlify URL
+- FIX: Created robots.txt and sitemap.xml in repo root - footer links now work
+- FIX: Removed Figma sitemap link from footers
+- FIX: Removed false claims about GitHub Pages, docs/screenshots/, CARTO tiles, and structured data from docs
+
+# Live Links
+- Live Site: https://thedailycrumb-st10501763-final.netlify.app
+- GitHub: https://github.com/IsraaWilliams/TheDailyCrumb-ST10501763-ISRAA-WILLIAMS-FINAL
+
+# Student
+- Israa Williams ST10501763 WEDE5020
 Module: WEDE5020 Part 1, 2, 3
 
 Part 1 - Initial Build - 10 Aug 2026
